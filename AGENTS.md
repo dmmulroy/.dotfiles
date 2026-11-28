@@ -7,7 +7,7 @@ macOS + Linux (Debian/Ubuntu, Arch) dev env via GNU Stow. Fish + Neovim + Rex + 
 
 ## PRIORITY CHECK — REX CONFIG API AUDIT (WEEKLY)
 
-**Last audit: 2026-11-23**
+**Last audit: 2026-11-28**
 
 At the start of every session, compare this date with today. If it is **7 or
 more days old**, do this audit **before** the user's task (tell the user you
@@ -70,6 +70,7 @@ are doing it, keep it short):
 | Vim/mux pane navigation | `home/.config/nvim/lua/plugins/smart-splits.lua` (Rex backend) |
 | Starship prompt | `home/.config/starship.toml` |
 | Agent skill | `home/.agents/skills/<name>/SKILL.md` |
+| Cua Driver + its skill | `dot/lib/components/cua_driver.sh` (macOS): init/update upgrade the app and copy upstream's skill pack into `home/.agents/skills/cua-driver`, keeping `LOCAL.md`/`LICENSE.md` and the injected LOCAL.md section; commit the diff |
 | Pi extension | `home/.pi/agent/extensions/<name>/` (npm deps and pi-claude-cli: `dot/lib/components/pi_extensions.sh`, run by init/update) |
 | Move a pi session to another Rex host | `home/.config/rex/dmmulroy/transfer_pi_session/` (README.md) + `home/.pi/agent/extensions/rex-transfer.ts` |
 | Pi settings | `home/.pi/agent/settings.json` |

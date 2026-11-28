@@ -51,11 +51,11 @@
       "source": "trycua/cua",
       "sourceType": "github",
       "sourceUrl": "https://github.com/trycua/cua.git",
-      "ref": "cua-driver-rs-v0.24.0",
+      "ref": "cua-driver-rs-v0.64.2",
       "skillPath": "libs/cua-driver/rust/Skills/cua-driver/SKILL.md",
-      "skillFolderHash": "58e3cdf81557d0af108d69441f5bb31f703f9ad1",
+      "skillFolderHash": "c47d12cc45f27a99256156d5d02cce2c9c630036",
       "installedAt": "2026-09-08T13:06:55.301Z",
-      "updatedAt": "2026-09-08T13:06:55.301Z"
+      "updatedAt": "2026-11-27T19:28:28.000Z"
     }
   },
   "dismissed": {

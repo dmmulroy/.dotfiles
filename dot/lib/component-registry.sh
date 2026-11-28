@@ -19,6 +19,7 @@ DOT_COMPONENT_ORDER=(
     pi
     pi_extensions   # npm deps of home/.pi extensions + pi-claude-cli (needs pi)
     claude_code
+    cua_driver      # GUI automation driver + home/.agents/skills/cua-driver (after stow)
     ssh_key         # GitHub SSH key; moves the dotfiles remote to SSH
     tailnet_ssh     # ssh exe-dev-* over Tailscale
     font            # MonoLisa

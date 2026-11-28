@@ -52,7 +52,7 @@ Installation uses standard permission mode; telemetry is disabled locally.
 ## Upstream provenance and updates
 
 Installed with `vpx skills add` from `trycua/cua`, tag
-`cua-driver-rs-v0.24.0`, path `libs/cua-driver/rust/Skills/cua-driver`.
+`cua-driver-rs-v0.64.2`, path `libs/cua-driver/rust/Skills/cua-driver`.
 The source, ref, and folder hash are recorded in `home/.agents/.skill-lock.json`.
 The upstream pack is retained, with a local entry-point note in `SKILL.md`.
 On updates, preserve this file and that note; review guidance against the
