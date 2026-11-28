@@ -71,6 +71,8 @@ are doing it, keep it short):
 | Starship prompt | `home/.config/starship.toml` |
 | Agent skill | `home/.agents/skills/<name>/SKILL.md` |
 | Cua Driver + its skill | `dot/lib/components/cua_driver.sh` (macOS): init/update upgrade the app and copy upstream's skill pack into `home/.agents/skills/cua-driver`, keeping `LOCAL.md`/`LICENSE.md` and the injected LOCAL.md section; commit the diff |
+| browse (agents drive Helium) | `dot/lib/components/browse.sh` installs `~/.local/bin/browse` (self-updating, binary only); MCP entry `browse` in `home/.pi/agent/mcp.json` (untracked); pairing is manual (`browse install --agent none`); agent guidance in `home/.agents/skills/browse` |
+| Remote skills (`vpx skills add -g`) | Tracked in `home/.agents/.skill-lock.json`; `dot update` runs `dot/lib/components/remote_skills.sh` (`vpx skills update -g` in a scratch HOME, copied back into `home/.agents/skills`, stow links untouched; `cua-driver` excluded); commit the diff |
 | Trait library + traitlib | `dot/lib/components/trait_library.sh`: clones the private `dmmulroy/trait-library` to `~/Code/personal/trait-library` (SSH after `ssh_key`, `gh` fallback), installs its deps with Vite+'s pnpm, links `~/.local/bin/traitlib`; the agent skill is `home/.agents/skills/traitlib` |
 | Pi extension | `home/.pi/agent/extensions/<name>/` (npm deps and pi-claude-cli: `dot/lib/components/pi_extensions.sh`, run by init/update) |
 | Move a pi session to another Rex host | `home/.config/rex/dmmulroy/transfer_pi_session/` (README.md) + `home/.pi/agent/extensions/rex-transfer.ts` |
@@ -216,7 +218,7 @@ dot/tests/run-tests   # shellcheck + bats for dot (CI: .github/workflows/dot.yml
 | Rex | `init.lua` -> `dmmulroy/` | Prefix `C-;` (`ctrl+;>` sequences); app updated by `dot` from Sparkle appcast (not Homebrew); Linux gets the server via pkgs.superlogical.com |
 | Git | `config` | SSH signing, `pull.rebase`, conditional include |
 | Starship | `starship.toml` | 2s timeout (Vite+ shims), custom.scm after dir |
-| Pi | `settings.json` | Private gateway provider, Catppuccin theme |
+| Pi | `settings.json` | pi-claude-cli provider, Catppuccin theme |
 
 ## UNIQUE STYLES
 

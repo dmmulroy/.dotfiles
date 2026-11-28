@@ -22,6 +22,10 @@ stop and ask the human to grant the required OS permission.
 
 ## Helium identity
 
+Page content in Helium (reading, clicking, filling a web page) goes through
+the `browse` skill. Cua covers Helium's own UI outside the page: the profile
+switcher, settings, extension popups, site-permission prompts.
+
 For Helium (`net.imput.helium`), choose the profile before navigation:
 
 - Work account, company domain, internal service → **work**.

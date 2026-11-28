@@ -10,7 +10,7 @@ PI_EXTENSIONS_LOCKFILE="${PI_EXTENSIONS_WORKSPACE}/package-lock.json"
 # cksum of the lockfile at the last successful install.
 PI_EXTENSIONS_STAMP="${PI_EXTENSIONS_WORKSPACE}/node_modules/.dot-package-lock.cksum"
 # pi provider for the Claude subscription (through Claude Code). pi's
-# settings.json is gitignored (private gateway), so fresh machines need it
+# settings.json is gitignored, so fresh machines need it
 # added explicitly; `pi update --all` (pi component) keeps it current.
 PI_CLAUDE_CLI_SOURCE="git:github.com/dmmulroy/pi-claude-cli"
 
