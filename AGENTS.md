@@ -71,6 +71,7 @@ are doing it, keep it short):
 | Starship prompt | `home/.config/starship.toml` |
 | Agent skill | `home/.agents/skills/<name>/SKILL.md` |
 | Cua Driver + its skill | `dot/lib/components/cua_driver.sh` (macOS): init/update upgrade the app and copy upstream's skill pack into `home/.agents/skills/cua-driver`, keeping `LOCAL.md`/`LICENSE.md` and the injected LOCAL.md section; commit the diff |
+| Trait library + traitlib | `dot/lib/components/trait_library.sh`: clones the private `dmmulroy/trait-library` to `~/Code/personal/trait-library` (SSH after `ssh_key`, `gh` fallback), installs its deps with Vite+'s pnpm, links `~/.local/bin/traitlib`; the agent skill is `home/.agents/skills/traitlib` |
 | Pi extension | `home/.pi/agent/extensions/<name>/` (npm deps and pi-claude-cli: `dot/lib/components/pi_extensions.sh`, run by init/update) |
 | Move a pi session to another Rex host | `home/.config/rex/dmmulroy/transfer_pi_session/` (README.md) + `home/.pi/agent/extensions/rex-transfer.ts` |
 | Pi settings | `home/.pi/agent/settings.json` |

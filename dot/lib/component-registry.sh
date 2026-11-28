@@ -21,6 +21,7 @@ DOT_COMPONENT_ORDER=(
     claude_code
     cua_driver      # GUI automation driver + home/.agents/skills/cua-driver (after stow)
     ssh_key         # GitHub SSH key; moves the dotfiles remote to SSH
+    trait_library   # private trait library + traitlib CLI (clones over SSH, after ssh_key)
     tailnet_ssh     # ssh exe-dev-* over Tailscale
     font            # MonoLisa
     fish            # default shell + Fisher plugins
