@@ -51,7 +51,7 @@ home/.plannotator/*
 # jj per-repo configs
 home/.config/jj/repos/
 
-# pi agent runtime/state (keep settings + customization resources tracked)
+# pi agent runtime/state and settings (keep customization resources tracked)
 home/.pi/agent/*
 home/.pi/todos/*
 home/.pi/.pi/todos/*

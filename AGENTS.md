@@ -76,7 +76,7 @@ are doing it, keep it short):
 | Trait library + traitlib | `dot/lib/components/trait_library.sh`: clones the private `dmmulroy/trait-library` to `~/Code/personal/trait-library` (SSH after `ssh_key`, `gh` fallback), installs its deps with Vite+'s pnpm, links `~/.local/bin/traitlib`; the agent skill is `home/.agents/skills/traitlib` |
 | Pi extension | `home/.pi/agent/extensions/<name>/` (npm deps and pi-claude-cli: `dot/lib/components/pi_extensions.sh`, run by init/update) |
 | Move a pi session to another Rex host | `home/.config/rex/dmmulroy/transfer_pi_session/` (README.md) + `home/.pi/agent/extensions/rex-transfer.ts` |
-| Pi settings | `home/.pi/agent/settings.json` |
+| Pi settings | `home/.pi/agent/settings.json` (gitignored since 916e34d3: local to each machine, nothing to commit) |
 | Work git identity | Auto via `home/.config/git/work_config` for `~/Code/work/` |
 
 ## CONVENTIONS

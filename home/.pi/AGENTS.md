@@ -12,7 +12,7 @@ npm workspace for pi agent extensions. TypeScript, ESM-only.
 ├── package.json          # Workspace root: workspaces = ["agent/extensions/*"]
 ├── tsconfig.json         # Strict, bundler mode, ESNext, noEmit
 ├── agent/
-│   ├── settings.json     # Provider, model, theme, packages, interview config
+│   ├── settings.json     # Provider, model, theme, packages (gitignored: local per machine)
 │   ├── cloak.json        # Secret masking patterns for agent output
 │   └── extensions/       # Local TypeScript extensions
 │       ├── pi-skill-toggle/      # Skill discovery, toggle UI, frontmatter patching
@@ -43,6 +43,7 @@ Skills live in `home/.agents/skills/` and stow to `~/.agents/skills/`. Do not co
 | /gitbrowse (open repo on forge) | `agent/extensions/git-browse/` (README.md; add forges in `src/browse-url.ts` `FORGES`) |
 | Chart tool / chart themes | `agent/extensions/mpl/` (`styles/*.mplstyle`, spec docs in `index.ts` `mplInstructions`) |
 | Pi Web Tools source | `~/Code/personal/pi-web-tools` |
+| Extension manager (`/extensions`) | Fork `~/Code/personal/pi-extmgr` (`FORK.md`: `.ts` import specifiers, ~1.3s faster pi startup than upstream) |
 | Type-check and test local packages | `npm run check` (from .pi root) |
 
 ## CONVENTIONS
@@ -58,7 +59,6 @@ Skills live in `home/.agents/skills/` and stow to `~/.agents/skills/`. Do not co
 
 - Installing deps at workspace root for extension-specific needs (use per-package)
 - Committing `node_modules/` (gitignored per-extension)
-- Editing `agent/settings.json` outside dotfiles repo (stow overwrites)
 - Adding runtime state files to git (most of `agent/*` is gitignored, only extensions/settings un-ignored)
 - Duplicating skills under `agent/skills/` — they belong in `home/.agents/skills/`
 
@@ -70,14 +70,14 @@ Skills live in `home/.agents/skills/` and stow to `~/.agents/skills/`. Do not co
   "defaultProvider": "pi-claude-cli",
   "defaultThinkingLevel": "medium",
   "theme": "catppuccin-macchiato",
-  "packages": ["npm:pi-extmgr", "npm:@plannotator/pi-extension"]
+  "packages": ["git:github.com/dmmulroy/pi-extmgr", "npm:@plannotator/pi-extension", "git:github.com/dmmulroy/{pi-web-tools,pi-claude-cli,rex-sdk}"]
 }
 ```
 
 ## GITIGNORE PATTERN
 
 Most of `agent/` is gitignored by default. Tracked files are explicitly un-ignored:
-- `agent/settings.json`, `agent/cloak.json`, `agent/tsconfig.json`, `agent/package.json`
+- `agent/cloak.json`, `agent/tsconfig.json`, `agent/package.json` (`agent/settings.json` is gitignored since 916e34d3)
 - `agent/extensions/**` (but `node_modules/` within are re-ignored)
 - `agent/themes/*.json`
 
