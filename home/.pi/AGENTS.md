@@ -20,6 +20,7 @@ npm workspace for pi agent extensions. TypeScript, ESM-only.
 │       ├── pi-cloak/             # Secret cloaking extension
 │       ├── mpl/                  # Codemode tool mpl_render: matplotlib-style charts (github:ivarvong/mpl), Catppuccin Macchiato default
 │       ├── session-finder/       # /find, /find-all: Telescope-style search over sessions (SQLite trigram index in a worker)
+│       ├── git-browse/           # /gitbrowse: open repo/branch/file/commit on GitHub etc. (Snacks.gitbrowse port)
 │       ├── git-interceptor.ts    # Standalone: git command interception
 │       ├── rex-transfer.ts       # Standalone: pi half of Rex's "Transfer pi Session to Host…" (sidecar per pane, /transfer)
 │       ├── whimsical.ts          # Standalone: whimsical diagram integration
@@ -39,6 +40,7 @@ Skills live in `home/.agents/skills/` and stow to `~/.agents/skills/`. Do not co
 | Create skill | `home/.agents/skills/<name>/SKILL.md` |
 | Secret masking | `agent/cloak.json` |
 | Session search (/find, /find-all) | `agent/extensions/session-finder/` (README.md; index at `~/.pi/agent/cache/session-finder/index.sqlite`, safe to delete) |
+| /gitbrowse (open repo on forge) | `agent/extensions/git-browse/` (README.md; add forges in `src/browse-url.ts` `FORGES`) |
 | Chart tool / chart themes | `agent/extensions/mpl/` (`styles/*.mplstyle`, spec docs in `index.ts` `mplInstructions`) |
 | Pi Web Tools source | `~/Code/personal/pi-web-tools` |
 | Type-check and test local packages | `npm run check` (from .pi root) |
