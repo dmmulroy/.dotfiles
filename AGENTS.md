@@ -37,7 +37,8 @@ are doing it, keep it short):
 ├── home/.config/       # Stowed to ~/.config/
 │   ├── fish/           # Shell (AGENTS.md)
 │   ├── nvim/           # Editor (AGENTS.md)
-│   ├── rex/            # Rex multiplexer (init.lua -> dmmulroy/)
+│   ├── rex/            # Rex multiplexer (init.lua -> dmmulroy/), the primary terminal
+│   ├── ghostty/        # Ghostty config kept as a fallback; dot does not install Ghostty
 │   ├── git/            # Conditional work config
 │   ├── starship.toml   # Prompt (custom.scm, 2s timeout for Vite+)
 │   └── ripgrep/        # rg config
