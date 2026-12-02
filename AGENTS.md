@@ -40,6 +40,7 @@ are doing it, keep it short):
 │   ├── rex/            # Rex multiplexer (init.lua -> dmmulroy/), the primary terminal
 │   ├── ghostty/        # Ghostty config kept as a fallback; dot does not install Ghostty
 │   ├── git/            # Conditional work config
+│   ├── macos/          # defaults.conf: macOS settings (macos_defaults component)
 │   ├── starship.toml   # Prompt (custom.scm, 2s timeout for Vite+)
 │   └── ripgrep/        # rg config
 ├── home/.agents/       # Shared agent skills (stowed to ~/.agents/)
@@ -67,6 +68,7 @@ are doing it, keep it short):
 | Neovim keymap | `home/.config/nvim/lua/dmmulroy/keymaps.lua` |
 | Rex config | `home/.config/rex/dmmulroy/` (`init.lua` bootstraps; keys in `keymaps.lua`; then `rex config check && rex config reload`) |
 | Rex config Lua rocks (twitch-lua) | `REX_LUA_ROCKS` in `dot/lib/components/rex.sh` (`__install_rex_lua_rocks`, run by init/update): `luarocks --lua-version 5.1 --tree ~/.local/share/rex/rocks`; the config reads that tree (`twitch_chat/shared.lua`) |
+| macOS settings (Dock, key repeat, trackpad, Finder, tiling, menu bar clock) | `home/.config/macos/defaults.conf` (`DOMAIN KEY TYPE VALUE`); `dot/lib/components/macos_defaults.sh` writes what differs, `dot doctor` reports drift. dotfiles-lite (`~/Code/personal/dotfiles-lite`) carries the same file and logic (`scripts/apply-macos-defaults.sh`): change both |
 | Rex app settings (font, Option key, tabs) | `home/.config/rex/macos-defaults.conf` (`dot update` writes defaults; relaunch Rex) |
 | Vim/mux pane navigation | `home/.config/nvim/lua/plugins/smart-splits.lua` (Rex backend) |
 | Starship prompt | `home/.config/starship.toml` |

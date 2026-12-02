@@ -15,6 +15,7 @@ DOT_COMPONENT_ORDER=(
     bun
     rex
     scroll_reverser
+    macos_defaults  # home/.config/macos/defaults.conf (Dock, keyboard, Finder, ...)
     vite_plus       # also Node.js runtimes and npm
     pi
     pi_extensions   # npm deps of home/.pi extensions + pi-claude-cli (needs pi)
