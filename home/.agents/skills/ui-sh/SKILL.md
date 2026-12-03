@@ -39,10 +39,6 @@ The resources were written for ui.sh's own skill setup. Map their references lik
 - **`npx @tailwindcss/cli canonicalize`**: needs the package in the project or the npm cache. When it can't run, apply the rules in `canonicalize-tailwind.md` by hand.
 - **Font sources** (Fontshare, rsms.me, ...) in the font files need the network at runtime, like any web font.
 
-## Older copies
-
-`resources/ui.md` and `resources/ui/` are the server's earlier `/ui` umbrella skill and its copy of the guidelines, kept because the server still serves them. The table above routes to the current versions; read `ui/` only when asked about the old `/ui` flow.
-
 ## Updating
 
 `resources/` and `assets/` are generated. On a machine with ui.sh access, run `python3 scripts/sync.py` (needs `UIDOTSH_TOKEN`; `--check` reports changes without writing), and add any new top-level resource it reports to the Route table. `resources/manifest.json` lists every file with its `uidotsh://` URI.

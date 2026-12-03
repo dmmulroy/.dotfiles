@@ -16,6 +16,10 @@ What it does:
 
 SKILL.md is hand-written: after a sync, check it still routes to every
 top-level resource in manifest.json (the script prints new and removed ones).
+
+Skipped: the server's older `/ui` umbrella skill (uidotsh://ui and ui/*), an
+earlier copy of the same workflows and guidelines that the current top-level
+resources replace.
 """
 import argparse
 import hashlib
@@ -32,6 +36,10 @@ MCP_URL = "https://ui.sh/mcp?agent=pi"
 PICKER_URL = "https://ui.sh/ui-picker.js"
 USER_AGENT = "dotfiles-ui-sh-sync/1.0"
 SKILL_DIR = pathlib.Path(__file__).resolve().parent.parent
+def skipped(path):
+    return path == "ui" or path.startswith("ui/")
+
+
 LINK = re.compile(r"uidotsh://([A-Za-z0-9_./-]+?)(#[A-Za-z0-9_-]+)?(?=[\s)\]`'\"|,;:]|\.(?:\s|$)|$)")
 
 
@@ -90,7 +98,7 @@ def crawl(mcp):
     listed, cursor = [], None
     while True:
         result = mcp.call("resources/list", {"cursor": cursor} if cursor else {})
-        listed += result["resources"]
+        listed += [resource for resource in result["resources"] if not skipped(resource["uri"])]
         cursor = result.get("nextCursor")
         if not cursor:
             break
@@ -98,7 +106,7 @@ def crawl(mcp):
     texts, missing = {}, {}
     while queue:
         path = queue.pop(0)
-        if path in texts or path in missing:
+        if path in texts or path in missing or skipped(path):
             continue
         try:
             texts[path] = mcp.fetch(path)
