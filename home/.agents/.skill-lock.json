@@ -1,63 +1,4 @@
 {
-  "version": 3,
-  "skills": {
-    "diagnosing-bugs": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
-      "skillFolderHash": "5fdd6cc53385395441910b026c72d71768e993d4",
-      "installedAt": "2026-07-15T16:15:09.850Z",
-      "updatedAt": "2026-10-07T16:04:33.957Z"
-    },
-    "handoff": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/handoff/SKILL.md",
-      "skillFolderHash": "ce24892bd2d4b9e7fd5ac9b95c03175e18bef388",
-      "installedAt": "2026-07-15T16:15:09.855Z",
-      "updatedAt": "2026-10-07T16:04:36.090Z"
-    },
-    "write-discoverable-code": {
-      "source": "modem-dev/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/modem-dev/skills.git",
-      "ref": "main",
-      "skillPath": "write-discoverable-code/SKILL.md",
-      "skillFolderHash": "209109d21718bff6da3ebd65dfee8de582ced0ab",
-      "installedAt": "2026-07-25T16:29:39.293Z",
-      "updatedAt": "2026-07-25T16:29:39.293Z"
-    },
-    "writing-for-agents": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
-      "skillFolderHash": "ad2925850efb8973a72d2e666f7a975f9a2d4a9b",
-      "installedAt": "2026-08-05T12:37:52.127Z",
-      "updatedAt": "2026-08-24T12:24:36.067Z"
-    },
-    "show-me": {
-      "source": "humanlayer/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/humanlayer/skills.git",
-      "skillPath": "plugins/show-me/skills/show-me/SKILL.md",
-      "skillFolderHash": "362200ac2fb3c17b765049444e88de73767e6d08",
-      "installedAt": "2026-08-13T19:24:43.796Z",
-      "updatedAt": "2026-09-30T16:30:31.657Z"
-    },
-    "cua-driver": {
-      "source": "trycua/cua",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/trycua/cua.git",
-      "ref": "cua-driver-rs-v0.64.2",
-      "skillPath": "libs/cua-driver/rust/Skills/cua-driver/SKILL.md",
-      "skillFolderHash": "c47d12cc45f27a99256156d5d02cce2c9c630036",
-      "installedAt": "2026-09-08T13:06:55.301Z",
-      "updatedAt": "2026-11-27T19:28:28.000Z"
-    }
-  },
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -74,5 +15,65 @@
     "opencode",
     "warp",
     "zed"
-  ]
+  ],
+  "skills": {
+    "cua-driver": {
+      "installedAt": "2026-09-08T13:06:55.301Z",
+      "ref": "cua-driver-rs-v0.64.2",
+      "skillFolderHash": "c47d12cc45f27a99256156d5d02cce2c9c630036",
+      "skillPath": "libs/cua-driver/rust/Skills/cua-driver/SKILL.md",
+      "source": "trycua/cua",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/trycua/cua.git",
+      "updatedAt": "2026-11-27T19:28:28.000Z"
+    },
+    "diagnosing-bugs": {
+      "installedAt": "2026-07-15T16:15:09.850Z",
+      "skillFolderHash": "5fdd6cc53385395441910b026c72d71768e993d4",
+      "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-10-07T16:04:33.957Z"
+    },
+    "handoff": {
+      "commit": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
+      "installedAt": "2026-07-15T16:15:09.855Z",
+      "skillFolderHash": "44fecd2acde867438e5373f50921487af6313a83",
+      "skillPath": "skills/productivity/handoff/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-12-12T17:33:06.637Z"
+    },
+    "show-me": {
+      "installedAt": "2026-08-13T19:24:43.796Z",
+      "skillFolderHash": "362200ac2fb3c17b765049444e88de73767e6d08",
+      "skillPath": "plugins/show-me/skills/show-me/SKILL.md",
+      "source": "humanlayer/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/humanlayer/skills.git",
+      "updatedAt": "2026-09-30T16:30:31.657Z"
+    },
+    "write-discoverable-code": {
+      "installedAt": "2026-07-25T16:29:39.293Z",
+      "ref": "main",
+      "skillFolderHash": "209109d21718bff6da3ebd65dfee8de582ced0ab",
+      "skillPath": "write-discoverable-code/SKILL.md",
+      "source": "modem-dev/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/modem-dev/skills.git",
+      "updatedAt": "2026-07-25T16:29:39.293Z"
+    },
+    "writing-for-agents": {
+      "installedAt": "2026-08-05T12:37:52.127Z",
+      "skillFolderHash": "ad2925850efb8973a72d2e666f7a975f9a2d4a9b",
+      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-08-24T12:24:36.067Z"
+    }
+  },
+  "version": 3
 }
