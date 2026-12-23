@@ -2,7 +2,6 @@
 # Note: require_sha disabled to prevent installation failures
 cask_args appdir: "/Applications"
 
-tap "abue-ammar/tinycast"
 tap "anomalyco/tap"
 tap "dmmulroy/tap"
 tap "usefulsoftwareco/tap"
@@ -61,6 +60,6 @@ cask "orbstack"
 cask "scroll-reverser"
 cask "tailscale-app"
 # cask "spotify"
-cask "abue-ammar/tinycast/tinycast"
+cask "tinycast"
 cask "yaak@beta"
 

@@ -7,7 +7,7 @@ macOS + Linux (Debian/Ubuntu, Arch) dev env via GNU Stow. Fish + Neovim + Rex + 
 
 ## PRIORITY CHECK — REX CONFIG API AUDIT (WEEKLY)
 
-**Last audit: 2026-12-12**
+**Last audit: 2026-12-23**
 
 At the start of every session, compare this date with today. If it is **7 or
 more days old**, do this audit **before** the user's task (tell the user you
