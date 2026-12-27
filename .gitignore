@@ -8,6 +8,8 @@ home/.config/fish/completions/docker.fish
 home/.config/fish/completions/kubectl.fish
 home/.config/fish/completions/orbctl.fish
 home/.config/fish/functions/fisher.fish
+# Fisher rewrites its state on every machine
+home/.config/fish/fisher_records
 # jhillyerd/plugin-git: installed by Fisher from fish_plugins (`fisher update`), not committed.
 home/.config/fish/conf.d/git.fish
 home/.config/fish/functions/__git.branch_has_wip.fish

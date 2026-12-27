@@ -1,6 +1,6 @@
 # MonoLisa, cloned from a private GitHub repo with the GitHub SSH key (ssh_key
-# component) into ~/Library/Fonts or ~/.local/share/fonts. Asks first, so
-# `dot update` only reports whether it is installed.
+# component) into ~/Library/Fonts or ~/.local/share/fonts. init
+# installs it; `dot update` only reports whether it is installed.
 __define_component font all optional "MonoLisa font"
 
 FONT_REPO_URL="git@github.com:dmmulroy/mono-lisa.git"
@@ -46,8 +46,8 @@ __install_font() {
         return 0
     fi
 
-    if ! __confirm "Have you added the SSH key to your GitHub account?" "n"; then
-        __print_warning "Skipping font installation"
+    if ! __github_accepts_ssh_key; then
+        __print_warning "GitHub does not accept this machine's SSH key yet; skipping MonoLisa (run: ${SCRIPT_NAME} init --only ssh_key,font)"
         return 0
     fi
 

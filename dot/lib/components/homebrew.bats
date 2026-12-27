@@ -22,7 +22,7 @@ teardown() {
 }
 
 @test "install asks for the sudo password before running the installer" {
-    __homebrew_can_prompt_for_sudo() { return 0; }
+    __can_prompt() { return 0; }
     run component_homebrew_install
     [ "$(cat "$CALLS")" = $'sudo -n -v\nsudo -v\ninstaller' ]
 }

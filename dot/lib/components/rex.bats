@@ -178,3 +178,20 @@ make_app() {
     run component_rex_check
     [[ "$output" != *"MACOS CODE"* ]]
 }
+
+@test "first run opens Rex and waits for its CLI" {
+    __can_prompt() { return 0; }
+    __rex_cli() { [[ -f "${DOT_TEST_TMP}/cli" ]]; }
+    open() { echo "$*" > "${DOT_TEST_TMP}/opened"; touch "${DOT_TEST_TMP}/cli"; }
+    run __launch_rex_for_first_run
+    [ "$status" -eq 0 ]
+    [ "$(cat "${DOT_TEST_TMP}/opened")" = "-g -b com.superlogical.rex" ]
+}
+
+@test "first run leaves Rex alone when the CLI is already there" {
+    __rex_cli() { return 0; }
+    open() { touch "${DOT_TEST_TMP}/opened"; }
+    run __launch_rex_for_first_run
+    [ "$status" -eq 0 ]
+    [ ! -e "${DOT_TEST_TMP}/opened" ]
+}

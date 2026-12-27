@@ -43,13 +43,14 @@ brew "stow"
 brew "stylua"
 brew "tree"
 brew "tree-sitter-cli"
-brew "usefulsoftwareco/tap/executor-beta"
+# trusted: brew refuses third-party tap entries on a new Mac otherwise
+brew "usefulsoftwareco/tap/executor-beta", trusted: true
 brew "wget"
 brew "zoxide"
 
 cask "1password"
 cask "1password-cli"
-cask "anomalyco/tap/hex"
+cask "anomalyco/tap/hex", trusted: true
 cask "cleanshot"
 cask "discord"
 cask "elgato-camera-hub"

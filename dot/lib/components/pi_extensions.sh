@@ -76,7 +76,7 @@ __install_pi_claude_cli() {
         return 0
     fi
     __print_info "Installing pi-claude-cli..."
-    if pi install "$PI_CLAUDE_CLI_SOURCE" </dev/null; then
+    if __run_with_github_access pi install "$PI_CLAUDE_CLI_SOURCE" </dev/null; then
         __print_success "pi-claude-cli installed (pick a model with /model after claude auth login)"
     else
         __print_error "Failed to install pi-claude-cli"

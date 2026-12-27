@@ -12,18 +12,18 @@ DOT_COMPONENT_ORDER=(
     packages        # packages/bundle (+ bundle.work), packages/apt, packages/pacman
     linux_extras    # Neovim, tree-sitter, starship releases on Linux
     stow            # symlink home/ into ~
+    ssh_key         # GitHub SSH key and gh sign-in; before everything that clones private repos
     bun
     rex
     scroll_reverser
     macos_defaults  # home/.config/macos/defaults.conf (Dock, keyboard, Finder, ...)
     vite_plus       # also Node.js runtimes and npm
     pi
-    pi_extensions   # npm deps of home/.pi extensions + pi-claude-cli (needs pi)
+    pi_extensions   # npm deps of home/.pi extensions + pi-claude-cli (needs pi, ssh_key)
     claude_code
     cua_driver      # GUI automation driver + home/.agents/skills/cua-driver (after stow)
     remote_skills   # vpx skills update for home/.agents/.skill-lock.json skills (needs vite_plus)
     browse          # agent browser driver for Helium (~/.local/bin/browse; self-updating)
-    ssh_key         # GitHub SSH key; moves the dotfiles remote to SSH
     tailnet_ssh     # ssh exe-dev-* over Tailscale
     font            # MonoLisa
     fish            # default shell + Fisher plugins

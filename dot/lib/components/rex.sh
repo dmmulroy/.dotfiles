@@ -31,6 +31,7 @@ REX_LUA_ROCKS=(twitch-lua)
 # script). Re-running the script upgrades Rex and keeps the channel.
 REX_LINUX_INSTALL_URL="https://pkgs.superlogical.com/rex/install.sh"
 REX_LINUX_CHANNEL="preview"
+REX_FIRST_RUN_TIMEOUT_SECONDS=30
 
 component_rex_install() {
     if [[ "$DOT_OS" == "linux" ]]; then
@@ -41,6 +42,7 @@ component_rex_install() {
         __update_rex_app || return 1
         __apply_rex_app_settings
         __install_rex_lua_rocks || true
+        __launch_rex_for_first_run || true
     fi
     local status=0
     __try "Rex config reload" __reload_rex_config || status=1
@@ -307,6 +309,25 @@ __update_rex_app() {
         __print_error "Failed to install Rex"
         return 1
     fi
+}
+
+# Rex installs its server and CLI the first time the app runs, and the steps
+# after this need them. Open it once on a new Mac and wait for the CLI.
+__launch_rex_for_first_run() {
+    __rex_cli >/dev/null && return 0
+    __can_prompt || return 0
+    __print_info "Opening Rex once so it installs its server and CLI..."
+    if ! open -g -b "$REX_BUNDLE_ID"; then
+        __print_warning "Could not open Rex"
+        return 1
+    fi
+    local waited
+    for (( waited = 0; waited < REX_FIRST_RUN_TIMEOUT_SECONDS; waited++ )); do
+        __rex_cli >/dev/null && return 0
+        sleep 1
+    done
+    __print_warning "Rex has not installed its CLI after ${REX_FIRST_RUN_TIMEOUT_SECONDS}s; finish its setup, then run: ${SCRIPT_NAME} init --only rex"
+    return 1
 }
 
 # Validate the stowed config and, when a server is running, reload it.

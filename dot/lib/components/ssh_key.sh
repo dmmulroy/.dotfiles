@@ -1,5 +1,5 @@
 # The GitHub SSH key (~/.ssh/id_ed25519_github): generated without prompts (so
-# headless VMs get one too), registered with gh when it has the key scopes,
+# headless VMs get one too), registered with gh (init offers to sign gh in),
 # and once GitHub accepts it, the dotfiles remote moves from HTTPS to SSH.
 # Git signs commits with it too (home/.config/git/config).
 # The iac repo's exe.dev first boot sources dot/bin/dot and calls
@@ -8,6 +8,7 @@ __define_component ssh_key all optional "GitHub SSH key"
 
 GITHUB_EMAIL="dillon.mulroy@gmail.com"
 GITHUB_PRIVATE_KEY_PATH="${HOME}/.ssh/id_ed25519_github"
+GITHUB_KEY_SCOPES="admin:public_key,admin:ssh_signing_key"
 
 component_ssh_key_install() {
     __generate_ssh_key
@@ -69,6 +70,37 @@ __add_github_ssh_key_with_gh() {
     done
 }
 
+# Offer to sign gh in with the scopes __add_github_ssh_key_with_gh needs.
+# Fails when nobody can answer, gh is missing, or the sign-in is declined.
+__sign_in_gh_with_key_scopes() {
+    __command_exists gh && __can_prompt || return 1
+    __confirm "Sign in to GitHub with gh to add this machine's SSH key?" "y" || return 1
+    if gh auth status -h github.com >/dev/null 2>&1; then
+        gh auth refresh -h github.com -s "$GITHUB_KEY_SCOPES"
+    else
+        gh auth login -h github.com --git-protocol ssh --skip-ssh-key --web -s "$GITHUB_KEY_SCOPES"
+    fi
+}
+
+__register_github_ssh_key() {
+    local pub_file="$1" title="$2"
+    __add_github_ssh_key_with_gh "$pub_file" "$title" && return 0
+    __sign_in_gh_with_key_scopes && __add_github_ssh_key_with_gh "$pub_file" "$title"
+}
+
+# Run a command that clones private GitHub repos over https. gh is git's https
+# credential helper (home/.config/git/config); without a gh login, go over SSH
+# when GitHub accepts the key. Never stops at a git username prompt.
+__run_with_github_access() {
+    if gh auth status -h github.com >/dev/null 2>&1 || ! __github_accepts_ssh_key; then
+        GIT_TERMINAL_PROMPT=0 "$@"
+        return
+    fi
+    GIT_TERMINAL_PROMPT=0 GIT_CONFIG_COUNT=1 \
+        GIT_CONFIG_KEY_0="url.git@github.com:.insteadOf" GIT_CONFIG_VALUE_0="https://github.com/" \
+        "$@"
+}
+
 __print_github_key_hint() {
     local pub_key="$1" title="$2"
     __print_info "Add this key to GitHub as an authentication key and a signing key (title: ${title}):"
@@ -121,7 +153,7 @@ __generate_ssh_key() {
     title="$(hostname -s 2>/dev/null || hostname)"
     if __github_accepts_ssh_key; then
         __print_success "GitHub accepts this machine's SSH key"
-    elif ! __add_github_ssh_key_with_gh "${GITHUB_PRIVATE_KEY_PATH}.pub" "$title"; then
+    elif ! __register_github_ssh_key "${GITHUB_PRIVATE_KEY_PATH}.pub" "$title"; then
         __print_github_key_hint "$(cat "${GITHUB_PRIVATE_KEY_PATH}.pub")" "$title"
     fi
     __use_ssh_remote_for_dotfiles

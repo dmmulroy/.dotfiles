@@ -23,7 +23,7 @@ component_pi_update() {
     fi
     __print_info "Updating pi and configured packages..."
     # From the repo so pi sees the checked-out (just re-stowed) project settings.
-    if (cd "$DOTFILES_DIR" && pi update --all); then
+    if (cd "$DOTFILES_DIR" && __run_with_github_access pi update --all); then
         __print_success "pi and configured packages updated"
     else
         __print_error "Failed to update pi and configured packages"

@@ -50,6 +50,11 @@ __list_contains() {
     grep -Fqx -- "$needle" <<< "$values"
 }
 
+# True when a person can answer a prompt: not headless, and stdin is a terminal.
+__can_prompt() {
+    [[ "${DOT_HEADLESS:-false}" != "true" && -t 0 ]]
+}
+
 # Yes/no prompt. Headless runs (exe.dev first boot) and non-tty stdin take the default.
 __confirm() {
     local prompt="${1:-Continue?}"
@@ -62,7 +67,7 @@ __confirm() {
         prompt="$prompt [y/N]: "
     fi
 
-    if [[ "${DOT_HEADLESS:-false}" == "true" || ! -t 0 ]]; then
+    if ! __can_prompt; then
         __print_info "${prompt}${default} (non-interactive)"
         [[ "$default" == "y" ]]
         return
