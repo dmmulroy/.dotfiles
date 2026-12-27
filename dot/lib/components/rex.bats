@@ -195,3 +195,16 @@ make_app() {
     [ "$status" -eq 0 ]
     [ ! -e "${DOT_TEST_TMP}/opened" ]
 }
+
+@test "agent setup keeps the repo's copy of the Rex skill" {
+    HOME_DIR="${DOT_TEST_TMP}/repo-home"
+    local skill="${HOME_DIR}/.agents/skills/rex/SKILL.md"
+    mkdir -p "$(dirname "$skill")"
+    echo "ours" > "$skill"
+    fake_rex() { echo "upstream" > "${HOME_DIR}/.agents/skills/rex/SKILL.md"; touch "${DOT_TEST_TMP}/setup-ran"; }
+    __rex_cli() { echo fake_rex; }
+    run __setup_rex_agents
+    [ "$status" -eq 0 ]
+    [ -e "${DOT_TEST_TMP}/setup-ran" ]
+    [ "$(cat "$skill")" = "ours" ]
+}

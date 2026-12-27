@@ -436,13 +436,23 @@ __setup_rex_terminfo() {
     fi
 }
 
-# Rex agent skill + hooks. The shared skill (~/.agents/skills/rex) is tracked
-# in home/.agents/skills/rex; setup refreshes it through the stow symlink and
-# adds hooks to Claude Code / Codex settings.
+# Rex agent skill + hooks (Claude Code / Codex settings). setup also rewrites
+# the shared skill through the stow symlink, dropping our front matter
+# (disable-model-invocation) and leaving the repo dirty, which blocks the pull in
+# `dot update`. The skill only points at the CLI's own guide, so keep our copy.
 __setup_rex_agents() {
-    local rex_cli
+    local rex_cli skill="${HOME_DIR}/.agents/skills/rex/SKILL.md" tracked_skill="" status=0
     rex_cli="$(__rex_cli)" || return 0
-    if "$rex_cli" skill setup >/dev/null; then
+    if [[ -f "$skill" ]]; then
+        tracked_skill="$(mktemp)" || return 1
+        cp "$skill" "$tracked_skill"
+    fi
+    "$rex_cli" skill setup >/dev/null || status=$?
+    if [[ -n "$tracked_skill" ]]; then
+        cat "$tracked_skill" > "$skill"
+        rm -f "$tracked_skill"
+    fi
+    if [[ $status -eq 0 ]]; then
         __print_success "Rex agent skill and hooks are set up"
     else
         __print_warning "rex skill setup failed; run it by hand to see why"
