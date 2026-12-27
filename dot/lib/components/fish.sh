@@ -19,11 +19,24 @@ component_fish_check() {
     __doctor_check --warn --hint "run: ${SCRIPT_NAME} init --only fish" "Fisher (Fish plugin manager) is installed" fish -c "type -q fisher"
 }
 
+# Print the account's login shell. Not $SHELL: that keeps the old shell until
+# the next login, so a second init in one session would run chsh again.
+__login_shell() {
+    local shell_path
+    if [[ "$DOT_OS" == "darwin" ]]; then
+        shell_path="$(dscl . -read "/Users/$(id -un)" UserShell 2>/dev/null | awk '{ print $2 }')"
+    else
+        shell_path="$(getent passwd "$(id -un)" 2>/dev/null | cut -d: -f7)"
+    fi
+    printf '%s\n' "${shell_path:-$SHELL}"
+}
+
 # Resolve both paths: on merged-/usr distros /bin/fish and /usr/bin/fish are one file.
 __fish_is_default_shell() {
     local fish_path shell_path
     fish_path="$(command -v fish)" || return 1
-    shell_path="$(readlink -f "$SHELL" 2>/dev/null || echo "$SHELL")"
+    shell_path="$(__login_shell)"
+    shell_path="$(readlink -f "$shell_path" 2>/dev/null || echo "$shell_path")"
     [[ "$shell_path" == "$(readlink -f "$fish_path" 2>/dev/null || echo "$fish_path")" ]]
 }
 
@@ -46,7 +59,7 @@ __setup_fish_shell() {
     
     # Set fish as default shell; a failure here still installs plugins below.
     local default_shell_failed=false
-    if [[ "$SHELL" != "$fish_path" ]]; then
+    if ! __fish_is_default_shell; then
         __print_info "Setting Fish as default shell..."
         # Linux: sudo chsh avoids chsh's own password prompt (passwordless sudo on VMs).
         local chsh_command=(chsh -s "$fish_path")
