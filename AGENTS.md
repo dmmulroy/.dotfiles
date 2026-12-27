@@ -41,7 +41,7 @@ are doing it, keep it short):
 │   ├── ghostty/        # Ghostty config kept as a fallback; dot does not install Ghostty
 │   ├── git/            # Conditional work config
 │   ├── macos/          # defaults.conf: macOS settings (macos_defaults component)
-│   ├── starship.toml   # Prompt (custom.scm, 2s timeout for Vite+)
+│   ├── starship.toml   # Prompt (2s timeout for Vite+)
 │   └── ripgrep/        # rg config
 ├── home/.agents/       # Shared agent skills (stowed to ~/.agents/)
 │   └── skills/         # SKILL.md packages for pi and other agents
@@ -221,7 +221,7 @@ dot/tests/run-tests   # shellcheck + bats for dot (CI: .github/workflows/dot.yml
 | Neovim | `init.lua` | 1 line: `require("dmmulroy")` |
 | Rex | `init.lua` -> `dmmulroy/` | Prefix `C-;` (`ctrl+;>` sequences); app updated by `dot` from Sparkle appcast (not Homebrew); Linux gets the server via pkgs.superlogical.com |
 | Git | `config` | SSH signing, `pull.rebase`, conditional include |
-| Starship | `starship.toml` | 2s timeout (Vite+ shims), custom.scm after dir |
+| Starship | `starship.toml` | 2s timeout (Vite+ shims); host before dir over SSH, user only when not mine |
 | Pi | `settings.json` | pi-claude-cli provider, Catppuccin theme |
 
 ## UNIQUE STYLES

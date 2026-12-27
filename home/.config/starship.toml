@@ -3,8 +3,8 @@
 # avoid probing Node in repos that merely contain JS/TS files.
 command_timeout = 2000
 
-# Put custom.scm right after directory
-format = "$directory${custom.scm}$all"
+# user and host (SSH only) go before the directory
+format = "$username$hostname$directory$all"
 
 [buf]
 disabled = true
@@ -33,13 +33,11 @@ truncation_length = 18
 [git_state]
 # disabled = true
 
-# [custom.scm]
-# when = "jj-starship detect"
-# shell = ["jj-starship", "--strip-bookmark-prefix", "dmmulroy/", "--truncate-name", "20", "--bookmarks-display-limit", "1"]
-# format = "$output "
-
 [golang]
 symbol = " "
+
+[hostname]
+format = "[$ssh_symbol$hostname]($style) "
 
 [lua]
 symbol = " "
@@ -57,3 +55,8 @@ detect_folders = ["node_modules"]
 [package]
 disabled = true
 
+[username]
+# Starship shows the user over SSH. Hide my own accounts (the host is enough);
+# root and anyone else still show.
+aliases = { dmmulroy = "", homebase = "", exedev = "" }
+format = "([$user]($style) )"
