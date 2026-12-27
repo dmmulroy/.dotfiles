@@ -24,7 +24,6 @@ DOT_COMPONENT_ORDER=(
     remote_skills   # vpx skills update for home/.agents/.skill-lock.json skills (needs vite_plus)
     browse          # agent browser driver for Helium (~/.local/bin/browse; self-updating)
     ssh_key         # GitHub SSH key; moves the dotfiles remote to SSH
-    trait_library   # private trait library + traitlib CLI (clones over SSH, after ssh_key)
     tailnet_ssh     # ssh exe-dev-* over Tailscale
     font            # MonoLisa
     fish            # default shell + Fisher plugins
