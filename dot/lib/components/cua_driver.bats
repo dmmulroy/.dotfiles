@@ -59,3 +59,10 @@ teardown() {
     cua-driver() { echo "cua-driver 9.9.9"; }
     assert_fails __cua_driver_skill_matches_binary
 }
+
+@test "the installer gets only flags upstream still accepts" {
+    __run_remote_installer() { echo "$*"; }
+    run __cua_driver_run_installer
+    [ "$status" -eq 0 ]
+    [ "$output" = "${CUA_DRIVER_INSTALL_URL} bash --no-permissions --no-modify-path" ]
+}

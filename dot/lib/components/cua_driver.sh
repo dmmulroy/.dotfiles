@@ -7,9 +7,9 @@
 __define_component cua_driver darwin optional "Cua Driver"
 
 CUA_DRIVER_INSTALL_URL="https://cua.ai/driver/install.sh"
-# --no-connect: dot owns MCP config (home/.pi/agent/mcp.json) and skips the
-# permission guide; --no-test: no GUI self-test in the middle of dot.
-CUA_DRIVER_INSTALL_ARGS=(--no-connect --no-test --no-modify-path)
+# --no-permissions: do not open the macOS permission guide in the middle of dot.
+# The installer exits on flags it does not know, so keep to the ones it lists.
+CUA_DRIVER_INSTALL_ARGS=(--no-permissions --no-modify-path)
 # Files in the repo skill that upstream does not ship; the sync keeps them.
 CUA_DRIVER_SKILL_LOCAL_FILES=(LOCAL.md LICENSE.md)
 
