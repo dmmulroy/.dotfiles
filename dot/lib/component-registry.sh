@@ -15,7 +15,6 @@ DOT_COMPONENT_ORDER=(
     ssh_key         # GitHub SSH key and gh sign-in; before everything that clones private repos
     bun
     rex
-    scroll_reverser
     macos_defaults  # home/.config/macos/defaults.conf (Dock, keyboard, Finder, ...)
     vite_plus       # also Node.js runtimes and npm
     pi
