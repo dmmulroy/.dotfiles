@@ -162,9 +162,9 @@ is safe even for apps that normally foreground on media-load
 | Enumerate an app's windows            | `list_windows({pid})`: or read the `windows` array `launch_app` already returns       | `osascript 'every window of app …'`                         |
 | Move or resize one exact window       | `set_window_frame({pid, window_id, x, y, width, height})`                              | `osascript` position/size writes or title-bar dragging      |
 | Click / type / scroll / keys          | `click`, `type_text`, `scroll`, `press_key`                                  | `osascript`, `cliclick`, raw `CGEvent`, `open <url>`        |
-| Loop, branch or retry over app actions | `run_script({script})` (sandboxed JavaScript over the `cua` API, one call); `run_steps` for a fixed list | an AppleScript or shell loop around `osascript` or `cua-driver` calls |
+| Several known app actions             | `run_steps({steps, observe:{}})`, one call                                   | an AppleScript or shell loop around `osascript` or `cua-driver` calls |
 | Drag / drag-and-drop / marquee select | `drag({pid, window_id, from_x, from_y, to_x, to_y})` in the background (pixel-only: macOS AX has no semantic drag). Verify with a screenshot; `delivery_mode:"foreground"` only if nothing changed. A bound browser tab: [page drag](BROWSER.md) | `cliclick dd:`, `osascript drag`, refusing a drag-only step as "needs the window in front" |
-| Hover (reveal a hover-only control)   | Window-targeted `click` with `button:"none"`; its result says whether it hovered (AX alternate UI or an Electron page). A web page in Chrome, Edge or Brave: [page hover](BROWSER.md) on the bound tab. If not, look for the same command elsewhere (menu item, context menu, shortcut, help text in `get_window_state`); only `click({button:"none",scope:"desktop", delivery_mode:"foreground"})` (moves the user's pointer) or `bring_to_front` reveals it, and only if the user allows it | assuming a window-targeted `click` with `button:"none"` hovered when its result says the app sees no hover; a desktop `click` with `button:"none"` over a background browser page |
+| Hover (reveal a hover-only control)   | Window-targeted `hover`; its result says whether it hovered (AX alternate UI or an Electron page). A web page in Chrome, Edge or Brave: [page hover](BROWSER.md) on the bound tab. If not, look for the same command elsewhere (menu item, context menu, shortcut, help text in `get_window_state`); only `hover({scope:"desktop", delivery_mode:"foreground"})` (moves the user's pointer) or `bring_to_front` reveals it, and only if the user allows it | assuming a window-targeted `hover` reached the app when its result says the app sees no hover; a desktop `hover` over a background browser page |
 | Screenshot                            | `get_window_state` (window) or authorized `get_desktop_state` (desktop)                | `screencapture`                                             |
 | Quit an app                           | ask the user first, then `press_key({pid,key:"q",modifiers:["cmd"]})`                             | `kill`, `killall`, `pkill`                                  |
 | Hand a file/URL to an app             | `launch_app({bundle_id, urls:[<path>]})`                                               | `open -a <App> <path>`, `open <url>`                        |
@@ -183,6 +183,9 @@ When a cua-driver call surprises you, diagnose cua-driver first:
   (`no change since …; focused element is …` names the focused row on macOS)
   and `tree_format:"elements"` for structured rows. `full_output:true` restores
   the old payload (both forms, `_note`, `background_input`, 2 000 nodes).
+  A native table, list or outline shows only its rows in view, and a closing
+  line counts the rest: pass `query` to search every row, `full_output:true` to
+  list them, or scroll.
 - **Empty `tree_markdown`?** `get_window_state` returns **both** the
   AX tree and a screenshot by default. On a surface without AX support
   (such as a canvas), the tree is empty and the response carries
@@ -579,7 +582,7 @@ Team ID. `cua-driver update --apply` keeps them. A local or ad-hoc build has a
 different identity and asks again.
 
 Do not run `tccutil reset` unless the user asks you to. If Cua Driver reports a
-permission as missing after an update, run `cua-driver diagnose` and
+permission as missing after an update, run `cua-driver doctor` and
 `cua-driver permissions status --json`, then ask the user before resetting
 anything.
 
@@ -640,6 +643,9 @@ window that another app's window covers:
 - A web `<select>` in Chrome or an Electron app: `set_value` types the
   option's text into the closed control and the menu never opens. A
   `click` on it is refused (`select_menu_would_raise_window`).
+- A web menu button (`<button aria-haspopup="menu">`) is also an
+  `AXPopUpButton`, but the page draws its menu and no window rises: `click`
+  it, or `press_key` down, up, space or return on it, as usual.
 - A native popup button (`AXPopUpButton`): AppKit lists its items only
   while the menu is open. `set_value` chooses the item by typing its title
   into the closed popup (AppKit type-select) when the app takes it, and
@@ -718,7 +724,7 @@ macOS apps track hover and show tooltips (help tags) from the real
 pointer. Pointer-move and enter events posted to a background app reach
 the app but never its tracking areas, so most hover-only controls and all
 native tooltips cannot be revealed in the background. A window-targeted
-`click` with `button:"none"` on a background app tries the two routes that leave the
+`hover` on a background app tries the two routes that leave the
 real pointer, focus and z-order alone. Its result says whether it hovered
 and how:
 
@@ -733,17 +739,17 @@ and how:
   not show.
 
 For a web page in Chrome, Edge or Brave use [page hover](BROWSER.md). A
-window-target `click` with `button:"none"` can report that the page saw no hover. Otherwise `click` with `button:"none"` moves only the
+window-target `hover` can report that the page saw no hover. Otherwise `hover` moves only the
 agent cursor and says so. Look for the same command elsewhere first: a menu
 item, a context menu, a keyboard shortcut, or the control's help text in
 `get_window_state` (toolbar tooltips are usually there as `help=`).
-Otherwise the step needs the user's pointer (`click` with `button:"none"` with
+Otherwise the step needs the user's pointer (`hover` with
 `scope:"desktop"` and `delivery_mode:"foreground"`) or the app in front
 (`bring_to_front`); use either only if the user allows it, and say which.
 
 ### Desktop-target pointer input over a background app
 
-`click`, `drag` and `scroll` with a desktop target move the
+`click`, `hover`, `drag` and `scroll` with a desktop target move the
 user's real pointer. When the point lands on a window of an app that is not
 in front, they refuse with `background_unavailable` before sending anything,
 unless the call passes `delivery_mode:"foreground"`. Over a web browser the
@@ -884,8 +890,8 @@ There is no backgrounded path that reaches these apps today.
 
 Some apps accept an accessibility value write and ignore it. `set_value`
 re-reads the value, and when it has not moved it fails with
-`code:"write_not_applied"` and `effect:"not_applied"`, so a `run_script`
-stops there.
+`code:"write_not_applied"` and `effect:"not_applied"`, so a `run_steps`
+batch stops there.
 
 LibreOffice Calc cells ignore the write too, so `set_value` on a Calc cell
 does not write AXValue. It goes to the cell through the Name Box with keys
@@ -977,7 +983,7 @@ cua-driver invoke_menu \
 ```
 
 The native action acknowledgement does not prove the application's semantic
-postcondition, so re-snapshot or use `list_windows`/`verify_state` afterward.
+postcondition, so re-snapshot or use `list_windows` afterward.
 For geometry commands, prefer `set_window_frame` because its independent frame
 readback is stronger and avoids menu state entirely.
 
@@ -990,16 +996,11 @@ that mutation.
 
 ## Browsers on macOS
 
-Use [the browser workflow](BROWSER.md) to bind a Chrome or Edge window,
-choose a tab and issue CDP commands. Existing-profile preparation is separately
-approved and may automate the exact product-specific remote-debugging control;
-it does not depend on System Events or direct profile-file edits. When Chrome
-withholds the setup page's web AX subtree, the adapter uses only a temporary
-tab it created and navigated, proves the committed native URL and expected
-selected internal-tab title with no omnibox edit in progress, revalidates the
-window, and PID-routes its bounded checkbox-pixel fallback. The same control's
-state must verify after mutation; unsupported appearance, scale, zoom,
-window-size, or toolbar geometry refuses without a click.
+Use [the browser workflow](BROWSER.md) to bind a Chromium browser window,
+choose a tab and issue CDP commands. Only the user can turn remote debugging
+on. Chrome shows its "Allow remote debugging?" prompt in front of other apps,
+so a background attach refuses with `background_unavailable` unless the browser
+is already in front. Pass `delivery_mode:"foreground"` when the user agreed.
 
 Chrome can deliver trusted `Input.dispatchMouseEvent` events to the bound
 tab, including an inactive one, without raising the browser window or moving

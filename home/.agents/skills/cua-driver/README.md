@@ -66,7 +66,7 @@ Use `--all-platforms` when the agent assists users across operating systems.
   and cleanup.
 - `MACOS.md`, `WINDOWS.md`, or `LINUX.md`: host-specific launch, capture,
   accessibility, input delivery, permissions, and refusal boundaries.
-- `BROWSER.md`: exact browser-window binding, explicit profile preparation,
+- `BROWSER.md`: attaching to or launching a browser, window binding,
   tab commands, trusted input and native fallbacks.
 - `VISUAL.md`: frozen (no new work). Load it only when the user explicitly asks for
   visual-region parsing or `jev-use`.
@@ -89,8 +89,9 @@ tab selection and the API for each transport.
 ## Recording
 
 Session recording captures before/after state, screenshots, action metadata,
-and optional MP4 video. macOS uses ScreenCaptureKit. Windows uses ffmpeg with
-`gdigrab`. Linux uses compositor-specific capture or ffmpeg with `x11grab`.
+and optional MP4 video. macOS uses ScreenCaptureKit. Windows and Linux X11
+encode the driver's own display capture with ffmpeg. Native Wayland uses
+compositor-specific capture.
 Availability is reported honestly when a host dependency or portal grant is
 missing. See `RECORDING.md`.
 
