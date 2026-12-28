@@ -83,13 +83,6 @@ return {
 				desc = "[N]otifications [D]ismiss",
 			},
 			{
-				"<leader>nh",
-				function()
-					Snacks.notifier.show_history()
-				end,
-				desc = "[N]otification [H]istory",
-			},
-			{
 				"<leader>ln",
 				function()
 					Snacks.toggle.option("relativenumber", { name = "Relative Number" }):toggle()
