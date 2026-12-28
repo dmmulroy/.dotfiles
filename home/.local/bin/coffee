@@ -32,7 +32,7 @@ Options:
 Examples:
   coffee start            # Indefinitely, display on
   coffee start 30m        # 30 minutes
-  coffee start 2h         # 2 hours
+  coffee 2h               # 2 hours (short for: coffee start 2h)
   coffee start -d         # Indefinitely, allow display sleep
   coffee app Safari       # While Safari is running
   coffee until 17:30      # Until 5:30 PM
@@ -166,6 +166,9 @@ while [[ $# -gt 0 ]]; do
             ;;
     esac
 done
+
+# `coffee 1h` is short for `coffee start 1h`
+[[ "${1:-}" =~ ^[0-9]+[mhMH]?$ ]] && set -- start "$@"
 
 cmd="${1:-}"
 shift || true
