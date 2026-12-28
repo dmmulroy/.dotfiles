@@ -1,5 +1,6 @@
 local parser_languages = {
 	"bash",
+	"blood",
 	"css",
 	"gleam",
 	"go",
@@ -20,6 +21,20 @@ local parser_languages = {
 	"yaml",
 	"zig",
 }
+
+-- nvim-treesitter doesn't ship Blood. It rebuilds its parser table before every
+-- install/update and fires User TSUpdate, so the parser is registered there.
+local function register_blood_parser()
+	vim.api.nvim_create_autocmd("User", {
+		group = vim.api.nvim_create_augroup("dmmulroy-blood-parser", { clear = true }),
+		pattern = "TSUpdate",
+		callback = function()
+			require("nvim-treesitter.parsers").blood = {
+				install_info = { url = "https://github.com/anomalyco/tree-sitter-blood" },
+			}
+		end,
+	})
+end
 
 local function install_missing_parsers()
 	local treesitter = require("nvim-treesitter")
@@ -48,6 +63,7 @@ return {
 		build = ":TSUpdate",
 		config = function()
 			require("nvim-treesitter").setup({})
+			register_blood_parser()
 			install_missing_parsers()
 		end,
 	},

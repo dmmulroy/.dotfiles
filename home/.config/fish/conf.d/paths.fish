@@ -10,3 +10,6 @@ if test (uname) = Darwin
         fish_add_path --global --path "$rex_cli_dir"
     end
 end
+
+# Blood toolchain (blood, blood lsp); skipped where it isn't installed
+fish_add_path --global --path "$HOME/.blood/bin"

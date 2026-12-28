@@ -84,12 +84,30 @@ return {
 				},
 			}
 
+			-- `blood lsp` ships with the Blood toolchain, not Mason
+			if vim.fn.executable("blood") == 1 then
+				servers.blood = {
+					cmd = { "blood", "lsp" },
+					filetypes = { "blood" },
+					-- workspace.blood first, so workspace members attach at the workspace root
+					root_dir = function(bufnr, on_dir)
+						local name = vim.api.nvim_buf_get_name(bufnr)
+						local root = vim.fs.root(name, "workspace.blood")
+							or vim.fs.root(name, "package.blood")
+							or vim.fs.root(name, ".git")
+						if root then
+							on_dir(root)
+						end
+					end,
+				}
+			end
+
 			local formatters = {
 				prettierd = {},
 				stylua = {},
 			}
 
-			local manually_installed_servers = { "ocamllsp" }
+			local manually_installed_servers = { "blood", "ocamllsp" }
 			local mason_tools_to_install = vim.tbl_keys(vim.tbl_deep_extend("force", {}, servers, formatters))
 			local ensure_installed = vim.tbl_filter(function(name)
 				return not vim.tbl_contains(manually_installed_servers, name)
