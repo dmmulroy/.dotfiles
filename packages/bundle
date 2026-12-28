@@ -52,6 +52,8 @@ cask "1password"
 cask "1password-cli"
 cask "anomalyco/tap/hex", trusted: true
 cask "cleanshot"
+# mouse wheel scrolls the traditional way, trackpad stays natural (macOS has one switch for both)
+cask "dmmulroy/tap/counterscroll", trusted: true
 cask "discord"
 cask "elgato-camera-hub"
 cask "elgato-control-center"

@@ -48,7 +48,7 @@ are doing it, keep it short):
 ├── home/.pi/           # Pi agent workspace (AGENTS.md)
 │   └── agent/extensions/ # TypeScript extensions
 ├── packages/
-│   ├── bundle          # Base Brewfile, macOS (32 formulas, 13 casks)
+│   ├── bundle          # Base Brewfile, macOS (38 formulas, 15 casks)
 │   ├── bundle.work     # Work additions (formulas only)
 │   ├── apt             # Debian/Ubuntu package names, one per line
 │   └── pacman          # Arch package names, one per line
