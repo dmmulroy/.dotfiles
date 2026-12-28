@@ -44,8 +44,11 @@ component_pi_update() {
     # From the repo so pi sees the checked-out (just re-stowed) project settings.
     if (cd "$DOTFILES_DIR" && __run_with_github_access pi update --all); then
         __print_success "pi and configured packages updated"
+    elif pi update self; then
+        # One package it cannot reach (pi-claude-cli is private) fails --all.
+        __print_warning "pi updated, but not every package (is this machine's SSH key on GitHub?)"
     else
-        __print_error "Failed to update pi and configured packages"
+        __print_error "Failed to update pi"
         return 1
     fi
 }

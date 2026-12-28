@@ -50,3 +50,13 @@ teardown() {
     run __install_pi_packages
     [ "$(cat "$CALLS")" = "install ${PI_PACKAGE_SOURCES[0]}" ]
 }
+
+@test "a package pi cannot update is a warning, a failed pi update an error" {
+    pi() { [[ "$*" == "update self" ]]; }
+    run component_pi_update
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"not every package"* ]]
+    pi() { return 1; }
+    run component_pi_update
+    [ "$status" -eq 1 ]
+}
