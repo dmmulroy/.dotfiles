@@ -1,0 +1,42 @@
+{
+  "defaultModel": "claude-opus-5-6",
+  "defaultThinkingLevel": "medium",
+  "defaultTools": [
+    "+codemode"
+  ],
+  "theme": "catppuccin-macchiato",
+  "extensions": [],
+  "packages": [
+    {
+      "source": "npm:@plannotator/pi-extension",
+      "skills": []
+    },
+    "git:github.com/dmmulroy/pi-web-tools",
+    "git:github.com/dmmulroy/pi-claude-cli",
+    "git:github.com/dmmulroy/rex-sdk",
+    "git:github.com/dmmulroy/pi-extmgr"
+  ],
+  "terminal": {
+    "imageWidthCells": 100
+  },
+  "defaultProvider": "pi-claude-cli",
+  "steeringMode": "all",
+  "followUpMode": "all",
+  "treeFilterMode": "no-tools",
+  "defaultProjectTrust": "always",
+  "tuiMode": "regular",
+  "fullscreenScrollbar": "always",
+  "enabledModels": [
+    "pi-claude-cli/claude-opus-5-5",
+    "pi-claude-cli/claude-fable-5-2",
+    "pi-claude-cli/claude-opus-5-6"
+  ],
+  "showHardwareCursor": true,
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  },
+  "hideThinkingBlock": false
+}

@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "uidotsh": {
+      "url": "https://ui.sh/mcp?agent=pi",
+      "exposure": "codemode",
+      "description": "Fetch UI.sh guidance and resources for building user interfaces.",
+      "headers": {
+        "Authorization": "Bearer ${UIDOTSH_TOKEN}"
+      }
+    },
+    "computer": {
+      "command": "cua-driver",
+      "args": [
+        "mcp"
+      ],
+      "timeout": 60,
+      "exposure": "codemode",
+      "description": "Control native desktop applications and browsers with cua-driver."
+    },
+    "browse": {
+      "command": "browse",
+      "args": [
+        "mcp"
+      ],
+      "exposure": "codemode",
+      "description": "Drive the user's Helium (real tabs and logins) with Playwright-style scripts. Read the browse skill first."
+    },
+    "executor": {
+      "url": "https://mcp.executor.sh/mcp",
+      "exposure": "codemode",
+      "description": "Executor Cloud: call tools from connected apps and accounts (skills, search, describe, call, execute, resume)."
+    }
+  }
+}

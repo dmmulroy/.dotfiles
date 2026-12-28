@@ -5,7 +5,7 @@ this repo. It is Bash, split into small files, with no dependencies beyond what
 a fresh Mac or Ubuntu box has (`/bin/bash` 3.2 on macOS included).
 
 ```bash
-dot init                  # install everything (new machine)
+dot init                  # install everything, then the sign-ins; run again to continue
 dot init --headless       # remote VM: no prompts, no font (exe.dev first boot)
 dot update                # pull the repo, then update everything
 dot doctor                # check everything; exits 1 on critical problems
@@ -19,13 +19,15 @@ dot init --dry-run        # print the plan, change nothing
 ## How it works
 
 Everything `dot` installs is a **component**: one file in
-`lib/components/<name>.sh` with up to three steps.
+`lib/components/<name>.sh` with these steps.
 
 | Step | Run by | Rule |
 |------|--------|------|
 | `component_<name>_install` | `dot init` | required; must be safe to run again (skip what is already there) |
 | `component_<name>_update`  | `dot update` | optional; when missing, update runs install |
 | `component_<name>_check`   | `dot doctor` | required; prints ✓/⚠/✗ lines, returns 1 only for real problems |
+| `component_<name>_pending` | `dot init`, `dot doctor` | optional; prints what a person still has to do, or nothing; read-only |
+| `component_<name>_finish`  | `dot init` | with `_pending`; opens the window or runs the sign-in |
 
 `init`, `update`, and `doctor` walk the same ordered list
 (`DOT_COMPONENT_ORDER` in `lib/component-registry.sh`), so a tool can no longer
@@ -33,9 +35,10 @@ be installed by `init` and then forgotten by `update` or `doctor`.
 
 ```text
 dot init     → for each component: install   (stop at a failed required one)
+                └─ then each pending sign-in or permission: finish, wait, check
 dot update   → git pull (restart if dot/ changed) → for each component: update
 dot doctor   → for each component: check     (exit 1 if a required one fails)
-                └─ then a summary table: ✓ ok · ⚠ warnings · ✗ failed
+                └─ then a summary table: ✓ ok · ⚠ warnings · ✗ failed, and what needs you
 ```
 
 Each component declares its platform (`all`, `darwin`, `linux`) and whether it
@@ -61,8 +64,10 @@ dot/
 │   ├── package-manager.sh     # one adapter over brew, apt, pacman (install, upgrade, list, ...)
 │   ├── component-registry.sh  # __define_component, DOT_COMPONENT_ORDER, --only/--skip
 │   ├── component-runner.sh    # __run_component_phase install|update|check, summary
+│   ├── person-steps.sh        # sign-ins and permissions: _pending and _finish
 │   ├── components/<name>.sh   # one per component
 │   └── *.bats                 # tests, next to the code they cover
+├── seeds/pi/                  # first settings.json and mcp.json for pi on a new machine
 ├── commands/<command>.sh      # cmd_<command> and cmd_<command>_usage (dashes become _)
 └── tests/
     ├── run-tests              # shellcheck + every *.bats file
@@ -115,6 +120,8 @@ A plain package from Homebrew/apt/pacman is not a component: `dot package add <n
 | `__try "description" CMD...` | run a sub-step, warn on failure, return its status (`__try ... \|\| status=1`) |
 | `__doctor_check [--warn] [--hint TEXT] LABEL CMD...` | one ✓/⚠/✗ doctor line |
 | `__package_install TYPE NAME...` | brew, cask, apt, pacman; also `__package_upgrade`, `__package_uninstall`, `__package_is_installed` |
+| `__authorize_sudo "Homebrew"` | ask for the sudo password up front, for installers that cannot ask |
+| `__run_with_time_limit SECONDS CMD...` | `timeout` for macOS; programs only, not functions |
 | `__confirm "Question?" y\|n` | prompt; headless runs and non-tty stdin take the default |
 
 ## Pinned versions

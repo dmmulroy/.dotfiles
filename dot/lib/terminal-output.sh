@@ -55,6 +55,19 @@ __can_prompt() {
     [[ "${DOT_HEADLESS:-false}" != "true" && -t 0 ]]
 }
 
+# Make sure sudo works without asking later, for installers that cannot ask:
+#   __authorize_sudo "Homebrew" || return 1
+__authorize_sudo() {
+    local needed_by="$1"
+    sudo -n -v 2>/dev/null && return 0
+    if ! __can_prompt; then
+        __print_error "${needed_by} needs sudo, and this run cannot ask for a password; run 'sudo -v' first"
+        return 1
+    fi
+    __print_info "${needed_by} needs admin rights; enter your password for sudo"
+    sudo -v
+}
+
 # Yes/no prompt. Headless runs (exe.dev first boot) and non-tty stdin take the default.
 __confirm() {
     local prompt="${1:-Continue?}"

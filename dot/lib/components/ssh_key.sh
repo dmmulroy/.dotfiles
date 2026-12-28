@@ -109,12 +109,24 @@ __print_github_key_hint() {
     echo "  then gh ssh-key add <file> --type authentication, and again with --type signing"
 }
 
+__github_ssh_greeting() {
+    ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 -T git@github.com </dev/null 2>&1 || true
+}
+
 # True when GitHub accepts this machine's SSH key (ssh -T always exits 1 there).
 __github_accepts_ssh_key() {
-    local greeting
     # Not a pipe: under pipefail, ssh's exit 1 would fail it even on success.
-    greeting="$(ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 -T git@github.com </dev/null 2>&1 || true)"
-    [[ "$greeting" == *"successfully authenticated"* ]]
+    [[ "$(__github_ssh_greeting)" == *"successfully authenticated"* ]]
+}
+
+# Only a refusal counts, so being offline does not ask for a sign-in.
+component_ssh_key_pending() {
+    [[ -f "$GITHUB_PRIVATE_KEY_PATH" ]] || return 0
+    [[ "$(__github_ssh_greeting)" != *"Permission denied"* ]] || echo "add this machine's SSH key to GitHub"
+}
+
+component_ssh_key_finish() {
+    __generate_ssh_key
 }
 
 # Switch the dotfiles remote from HTTPS to SSH once GitHub accepts this machine's key.

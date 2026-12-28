@@ -1,5 +1,5 @@
 # Claude Code's native installer (~/.local/bin/claude). pi-claude-cli (pi_extensions) runs it
-# for the Claude subscription; log in yourself afterwards: `claude auth login`.
+# for the Claude subscription. `dot init` offers the sign-in (_finish).
 __define_component claude_code all optional "Claude Code"
 
 component_claude_code_install() {
@@ -10,7 +10,7 @@ component_claude_code_install() {
     __print_info "Installing Claude Code..."
     if __run_remote_installer https://claude.ai/install.sh bash; then
         export PATH="${HOME}/.local/bin:${PATH}"
-        __print_success "Claude Code installed (log in with: claude auth login)"
+        __print_success "Claude Code installed"
     else
         __print_error "Failed to install Claude Code"
         return 1
@@ -31,4 +31,13 @@ component_claude_code_update() {
 
 component_claude_code_check() {
     __doctor_check --warn --hint "run: ${SCRIPT_NAME} init --only claude_code" "Claude Code is installed" __command_exists claude
+}
+
+component_claude_code_pending() {
+    __command_exists claude || return 0
+    __run_with_time_limit 15 claude auth status >/dev/null 2>&1 || echo "sign in with your Claude account"
+}
+
+component_claude_code_finish() {
+    claude auth login
 }

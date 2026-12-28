@@ -118,7 +118,7 @@ component_cua_driver_install() {
             __print_error "Failed to install Cua Driver"
             return 1
         fi
-        __print_success "Cua Driver installed (grant permissions with: cua-driver permissions grant)"
+        __print_success "Cua Driver installed"
     fi
     __cua_driver_sync_skill
 }
@@ -156,4 +156,22 @@ component_cua_driver_check() {
     fi
     __print_success "Cua Driver is installed"
     __doctor_check --warn --hint "run: ${SCRIPT_NAME} update --only cua_driver" "Cua Driver skill matches the installed version" __cua_driver_skill_matches_binary
+}
+
+# Print the macOS permissions still off, joined with "and". Status lines look
+# like "Screen Recording (see your screen):          ❌ off".
+__cua_driver_permissions_off() {
+    __run_with_time_limit 15 cua-driver permissions status 2>/dev/null \
+        | awk '/ off$/ { sub(/ \(.*/, ""); out = out (out ? " and " : "") $0 } END { if (out) print out }'
+}
+
+component_cua_driver_pending() {
+    __command_exists cua-driver || return 0
+    local off
+    off="$(__cua_driver_permissions_off)"
+    [[ -z "$off" ]] || echo "allow ${off} for CuaDriver"
+}
+
+component_cua_driver_finish() {
+    cua-driver permissions grant
 }

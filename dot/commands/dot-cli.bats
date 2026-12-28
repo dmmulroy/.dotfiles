@@ -75,7 +75,7 @@ teardown() {
 @test "components --names prints the registry in order" {
     run "$DOT_TEST_BIN" components --names
     [ "$status" -eq 0 ]
-    [ "${lines[0]}" = "homebrew" ]
+    [ "${lines[0]}" = "remote_access" ]
     [ "${lines[${#lines[@]}-1]}" = "fish" ]
 }
 

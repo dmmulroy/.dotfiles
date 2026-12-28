@@ -6,7 +6,8 @@ USAGE:
     ${SCRIPT_NAME} doctor [--only LIST] [--skip LIST]
 
 Check every component on this machine. Exits 1 when a required component's
-check fails; optional components only report.
+check fails; optional components only report. Sign-ins and permissions that
+still need you are listed at the end.
 EOF
 }
 
@@ -31,7 +32,11 @@ cmd_doctor() {
     __print_info "Platform: ${DOT_OS} (package manager: ${DOT_PACKAGE_MANAGER})"
     __doctor_check --warn --hint "$(__dot_path_hint)" "dot is on PATH" __command_exists dot
 
-    if __run_component_phase check; then
+    local status=0
+    __run_component_phase check || status=1
+    __collect_person_steps
+    __print_person_steps
+    if [[ $status -eq 0 ]]; then
         __print_header "All critical checks passed! ✨"
     else
         __print_header "Critical checks failed (required components marked ✗ above)"

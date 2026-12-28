@@ -49,7 +49,8 @@ local function install_missing_parsers()
 	end, parser_languages)
 
 	if #missing > 0 then
-		treesitter.install(missing)
+		-- `dot` waits for this task when it installs Neovim's plugins headless
+		_G.dmmulroy_parser_install = treesitter.install(missing)
 	end
 end
 

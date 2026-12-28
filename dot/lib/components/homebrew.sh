@@ -4,25 +4,14 @@ __define_component homebrew darwin required "Homebrew"
 
 HOMEBREW_INSTALL_SCRIPT_URL="https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh"
 
-# The non-interactive Homebrew installer only runs `sudo -n`, which fails on a
-# new Mac unless sudo is already authorized. Ask for the password first.
-__authorize_sudo_for_homebrew() {
-    sudo -n -v 2>/dev/null && return 0
-    if ! __can_prompt; then
-        __print_error "Homebrew needs sudo, and this run cannot ask for a password; run 'sudo -v' first"
-        return 1
-    fi
-    __print_info "Homebrew needs admin rights; enter your password for sudo"
-    sudo -v
-}
-
 component_homebrew_install() {
     if __command_exists brew; then
         __print_success "Homebrew is already installed"
         return 0
     fi
 
-    if ! __authorize_sudo_for_homebrew; then
+    # Its non-interactive installer only runs `sudo -n`, so authorize sudo first.
+    if ! __authorize_sudo "Homebrew"; then
         __print_error "Homebrew was not installed: sudo is not authorized"
         return 1
     fi

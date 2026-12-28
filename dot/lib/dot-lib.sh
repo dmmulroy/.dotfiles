@@ -25,6 +25,8 @@ source "${DOT_LIB_DIR}/package-manager.sh"
 source "${DOT_LIB_DIR}/component-registry.sh"
 # shellcheck source=component-runner.sh
 source "${DOT_LIB_DIR}/component-runner.sh"
+# shellcheck source=person-steps.sh
+source "${DOT_LIB_DIR}/person-steps.sh"
 # shellcheck source=dot-main.sh
 source "${DOT_LIB_DIR}/dot-main.sh"
 

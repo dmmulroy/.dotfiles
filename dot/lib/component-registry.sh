@@ -3,22 +3,27 @@
 #   component_<name>_install   required; must be safe to run again
 #   component_<name>_update    optional; `dot update` runs install when missing
 #   component_<name>_check     required; what `dot doctor` runs
+# and, when it needs a sign-in or permission, _pending and _finish (person-steps.sh).
 # `dot init`, `dot update`, and `dot doctor` all walk this one list
 # (component-runner.sh), so a new tool is one file plus one line below.
 
 # Run order for every phase. Later components may use what earlier ones installed.
 DOT_COMPONENT_ORDER=(
+    remote_access   # Remote Login and Screen Sharing, first: finish the setup from another Mac
     homebrew        # macOS package manager
     packages        # packages/bundle (+ bundle.work), packages/apt, packages/pacman
     linux_extras    # Neovim, tree-sitter, starship releases on Linux
     stow            # symlink home/ into ~
     ssh_key         # GitHub SSH key and gh sign-in; before everything that clones private repos
+    onepassword     # sign-in only; before the others, which need its passwords
+    tailscale       # sign-in and device approval only
     bun
     rex
     macos_defaults  # home/.config/macos/defaults.conf (Dock, keyboard, Finder, ...)
     vite_plus       # also Node.js runtimes and npm
     pi
-    pi_extensions   # npm deps of home/.pi extensions + pi-claude-cli (needs pi, ssh_key)
+    pi_extensions   # npm deps of home/.pi extensions + pi packages (needs pi, ssh_key)
+    neovim_plugins  # lazy-lock.json plugins, parsers, Mason tools (after stow, vite_plus)
     claude_code
     cua_driver      # GUI automation driver + home/.agents/skills/cua-driver (after stow)
     remote_skills   # vpx skills update for home/.agents/.skill-lock.json skills (needs vite_plus)

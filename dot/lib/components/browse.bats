@@ -42,11 +42,10 @@ stub_browse() {
     __browse_has_paired_browser
 }
 
-@test "check warns on macOS when no browser is paired" {
+@test "pairing is a person's step on macOS only" {
     stub_browse "No paired browsers. Run \`browse pair\` for a code."
     DOT_OS=darwin
-    run component_browse_check
-    [ "$status" -eq 0 ]
-    [[ "$output" == *"browse has a paired browser"* ]]
-    [[ "$output" == *"browse install --agent none"* ]]
+    [[ "$(component_browse_pending)" == *"pair it"* ]]
+    DOT_OS=linux
+    [ -z "$(component_browse_pending)" ]
 }

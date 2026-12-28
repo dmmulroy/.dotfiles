@@ -73,7 +73,8 @@ __pull_dotfiles_and_restart() {
     head_before="$(git -C "$DOTFILES_DIR" rev-parse HEAD)" || return 1
 
     __print_info "Pulling latest changes..."
-    if ! git -C "$DOTFILES_DIR" pull; then
+    # Apps rewrite tracked files (lazy-lock.json); carry such changes over the pull.
+    if ! git -C "$DOTFILES_DIR" pull --rebase --autostash; then
         __print_error "Failed to pull the dotfiles repo"
         return 1
     fi

@@ -10,6 +10,9 @@ Install everything this machine needs, one component at a time (list them
 with '${SCRIPT_NAME} components'). Safe to run again: each step skips what is
 already installed. A failed required component stops the run.
 
+Then it goes through the sign-ins and permissions only you can do, one at a
+time. Skip any of them; running init again picks up where you left off.
+
 OPTIONS:
     --only LIST     Run only these components (comma-separated)
     --skip LIST     Skip these components (comma-separated)
@@ -64,6 +67,11 @@ cmd_init() {
     if [[ "$DOT_DRY_RUN" == true ]]; then
         __print_header "Dry run complete (nothing changed)"
     else
-        __print_header "Initialization complete! 🎉"
+        __run_person_steps
+        if [[ ${#DOT_PERSON_STEP_NAMES[@]} -eq 0 ]]; then
+            __print_header "Initialization complete! 🎉"
+        else
+            __print_header "Installed; ${#DOT_PERSON_STEP_NAMES[@]} step(s) still need you"
+        fi
     fi
 }
